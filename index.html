@@ -1,10 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Quest Generator</title>
-</head>
-<body>
   <h1>Quest Generator</h1>
-  <p>Your app deployed successfully.</p>
+<button onclick="generateQuest()">Generate Quest</button>
+<p id="quest"></p>
+
+<script>
+async function generateQuest() {
+  try {
+    const res = await fetch("/api/generate");
+    const data = await res.json();
+    document.getElementById("quest").innerText = data.quest;
+  } catch (err) {
+    document.getElementById("quest").innerText = "Error generating quest.";
+    console.error(err);
+  }
+}
+</script>
 </body>
 </html>
